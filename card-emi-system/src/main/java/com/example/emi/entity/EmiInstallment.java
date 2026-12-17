@@ -39,6 +39,14 @@ public class EmiInstallment {
 
     private LocalDate paidDate;
 
+    /** One-time fee added when the instalment becomes OVERDUE. */
+    @Column(name = "late_fee", nullable = false, precision = 15, scale = 2)
+    private BigDecimal lateFee = BigDecimal.ZERO;
+
+    /** Optimistic locking: a second concurrent payment of this instalment fails instead of double-paying. */
+    @Version
+    private Long version;
+
     protected EmiInstallment() { }
 
     public EmiInstallment(int installmentNo, LocalDate dueDate, BigDecimal principalPart,
@@ -60,6 +68,9 @@ public class EmiInstallment {
     public BigDecimal getAmount() { return amount; }
     public InstallmentStatus getStatus() { return status; }
     public void setStatus(InstallmentStatus status) { this.status = status; }
+    public Long getVersion() { return version; }
+    public BigDecimal getLateFee() { return lateFee; }
+    public void setLateFee(BigDecimal lateFee) { this.lateFee = lateFee; }
     public LocalDate getPaidDate() { return paidDate; }
     public void setPaidDate(LocalDate paidDate) { this.paidDate = paidDate; }
 }

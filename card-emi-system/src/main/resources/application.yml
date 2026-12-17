@@ -15,6 +15,9 @@ spring:
 
 emi:
   annual-rate-percent: 14.0   # plan interest rate, kept in config instead of hard-coding
+  foreclosure-charge-percent: 3.0   # % of outstanding principal
+  late-fee-percent: 2.0             # one-time % of the instalment amount
+  overdue-job-cron: "0 0 1 * * *"   # every day at 01:00
 
 server:
   port: 8080
