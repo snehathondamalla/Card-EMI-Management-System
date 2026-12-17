@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: card-emi-system
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:mysql://localhost:3306/emi_db?createDatabaseIfNotExist=true&serverTimezone=UTC
+    username: ${DB_USER:root}
+    password: ${DB_PASS:root}
+  jpa:
+    hibernate:
+      ddl-auto: update        # fine for learning; use Flyway/Liquibase for real projects
+    show-sql: true
+    open-in-view: false
+
+emi:
+  annual-rate-percent: 14.0   # plan interest rate, kept in config instead of hard-coding
+
+server:
+  port: 8080
