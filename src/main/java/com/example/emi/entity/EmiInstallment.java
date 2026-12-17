@@ -39,6 +39,10 @@ public class EmiInstallment {
 
     private LocalDate paidDate;
 
+    /** Optimistic locking: a second concurrent payment of this instalment fails instead of double-paying. */
+    @Version
+    private Long version;
+
     protected EmiInstallment() { }
 
     public EmiInstallment(int installmentNo, LocalDate dueDate, BigDecimal principalPart,
@@ -60,6 +64,7 @@ public class EmiInstallment {
     public BigDecimal getAmount() { return amount; }
     public InstallmentStatus getStatus() { return status; }
     public void setStatus(InstallmentStatus status) { this.status = status; }
+    public Long getVersion() { return version; }
     public LocalDate getPaidDate() { return paidDate; }
     public void setPaidDate(LocalDate paidDate) { this.paidDate = paidDate; }
 }
