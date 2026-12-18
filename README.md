@@ -28,6 +28,16 @@ Then open **http://localhost:8080/swagger-ui.html**:
 ![Swagger UI](card-emi-system/docs/images/swagger.png)
 ![Payment replay](card-emi-system/docs/images/replay.png)
 -->
+## Screenshots
+![Authorize_Token](card-emi-system/docs/images/Authorize_Token.png)
+![BUILD_SUCCESS](card-emi-system/docs/images/BUILD_SUCCESS.png)
+![Cust2UsingCust1DataError](card-emi-system/docs/images/Cust2UsingCust1DataError.png)
+![EMI_PLAN](card-emi-system/docs/images/EMI_PLAN.png)
+![First_Payment](card-emi-system/docs/images/First_Payment.png)
+![GIT_CI](card-emi-system/docs/images/GIT_CI.png)
+![GITHubRepo](card-emi-system/docs/images/GITHubRepo.png)
+![Retry_SamePayment](card-emi-system/docs/images/Retry_SamePayment.png)
+![Started_EmiApplication](card-emi-system/docs/images/Started_EmiApplication.png) 
 
 ### Demo logins (fictional, dev and seed profiles only)
 | User | Password | Role | Owns |
