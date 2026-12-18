@@ -23,7 +23,7 @@ import java.math.BigDecimal;
  * Never ship hard-coded passwords like these outside a local dev profile.
  */
 @Configuration
-@Profile("dev")
+@Profile({"dev", "seed"})
 public class DevDataLoader {
 
     @Bean

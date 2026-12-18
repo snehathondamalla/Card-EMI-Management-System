@@ -1,0 +1,19 @@
+# Demo values only. Real clusters create secrets outside Git (kubectl create secret, Vault, sealed-secrets...).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: emi-config
+data:
+  SPRING_PROFILES_ACTIVE: "seed"
+  SPRING_DATASOURCE_URL: "jdbc:mysql://emi-mysql:3306/emi_db?createDatabaseIfNotExist=true&serverTimezone=UTC"
+  DB_USER: "root"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: emi-secrets
+type: Opaque
+stringData:
+  DB_PASS: "change-me"                 # must equal MYSQL_ROOT_PASSWORD below
+  MYSQL_ROOT_PASSWORD: "change-me"
+  JWT_SECRET: "change-me-change-me-change-me-change-me"

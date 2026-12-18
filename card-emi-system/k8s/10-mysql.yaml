@@ -1,0 +1,48 @@
+# Demo database inside the cluster. emptyDir means data is lost when the pod restarts:
+# real deployments use a managed database or a StatefulSet with a PersistentVolumeClaim.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: emi-mysql
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: emi-mysql }
+  template:
+    metadata:
+      labels: { app: emi-mysql }
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.0
+          ports:
+            - containerPort: 3306
+          env:
+            - name: MYSQL_DATABASE
+              value: emi_db
+          envFrom:
+            - secretRef: { name: emi-secrets }
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "mysqladmin ping -h 127.0.0.1 -uroot -p$MYSQL_ROOT_PASSWORD --silent"]
+            initialDelaySeconds: 15
+            periodSeconds: 5
+          resources:
+            requests: { cpu: "100m", memory: "256Mi" }
+            limits: { memory: "512Mi" }
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/mysql
+      volumes:
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: emi-mysql
+spec:
+  selector: { app: emi-mysql }
+  ports:
+    - port: 3306
+      targetPort: 3306
