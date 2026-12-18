@@ -21,3 +21,8 @@ emi:
 
 server:
   port: 8080
+
+jwt:
+  # Dev default only. In real systems this comes from an environment variable or a secrets manager.
+  secret: ${JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me}
+  expiry-minutes: 30

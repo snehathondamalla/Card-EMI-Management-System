@@ -28,4 +28,8 @@ public interface EmiInstallmentRepository extends JpaRepository<EmiInstallment, 
     List<EmiInstallment> findDueForOverdue(@Param("status") InstallmentStatus status,
                                            @Param("asOf") LocalDate asOf,
                                            @Param("planStatus") PlanStatus planStatus);
+
+    /** Id of the customer who owns the instalment (used for access checks). */
+    @Query("select i.plan.account.customer.id from EmiInstallment i where i.id = :id")
+    Optional<Long> findOwnerCustomerId(@Param("id") Long id);
 }

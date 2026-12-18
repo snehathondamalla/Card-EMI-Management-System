@@ -3,6 +3,7 @@ package com.example.emi.exception;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingRequestHeaderException;
@@ -52,6 +53,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ApiError> integrity(DataIntegrityViolationException ex) {
         return build(HttpStatus.CONFLICT, "Duplicate request is already being processed. Retry shortly.");
+    }
+
+    /** Wrong username or password. The message is deliberately generic. */
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ApiError> unauthorized(AuthenticationException ex) {
+        return build(HttpStatus.UNAUTHORIZED, "Invalid username or password");
     }
 
     private ResponseEntity<ApiError> build(HttpStatus status, String message) {

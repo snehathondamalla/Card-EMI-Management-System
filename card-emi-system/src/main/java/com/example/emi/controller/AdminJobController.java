@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDate;
 
-/** Manual trigger for the overdue job, handy for testing with a future date. Will be ADMIN-only after the security phase. */
+/** Manual trigger for the overdue job, handy for testing with a future date. ADMIN-only (see SecurityConfig). */
 @RestController
 @RequestMapping("/admin/jobs")
 public class AdminJobController {
